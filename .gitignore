@@ -1,0 +1,17 @@
+node_modules/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+*.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.pdf
+
+/dist/
+/gear-kit-map.html
+!docs/preview.png
+/dist/
+/build/

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gear Kit Map</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12h20M7 11v3m10-3v3"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h8v3M3 19l3-8h16l-3 8z"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h.2"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 5 6"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1zM14 5l5 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4m-5 9 2 2 3-4m-5 9 2 2 3-4M12 6h9m-9 7h9m-9 7h9"/></symbol>
+    <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <div class="brand"><span><svg><use href="#case"/></svg></span>Gear Kit Map</div>
+    <nav aria-label="Kit files">
+      <button id="open"><svg><use href="#folder"/></svg>Open kit</button>
+      <button id="saveKit"><svg><use href="#save"/></svg>Save kit</button>
+      <button id="print" class="primary"><svg><use href="#printer"/></svg>Print sheet</button>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="title">
+        <label for="name">Kit name</label>
+        <div><input id="name" maxlength="80" placeholder="Untitled kit"><label for="name" aria-label="Rename kit"><svg><use href="#edit"/></svg></label></div>
+      </div>
+      <div class="modes" role="group" aria-label="Workspace">
+        <button id="editMode" aria-pressed="true"><svg><use href="#edit"/></svg>Edit map</button>
+        <button id="returnMode" aria-pressed="false"><svg><use href="#check"/></svg>Check returns</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <section>
+        <div class="heading"><h2>Photo map</h2><button id="change"><svg><use href="#photo"/></svg>New photo</button></div>
+        <div id="drop">
+          <div id="map"><img id="image" alt="Equipment layout"><div id="pins"></div></div>
+        </div>
+        <div class="tips"><svg><use href="#pin"/></svg><span id="hint"></span></div>
+      </section>
+      <section>
+        <div class="heading"><h2 id="listTitle">Parts list</h2><span id="total"></span></div>
+        <div class="items columns"><span>Pin</span><span>Part name</span><span id="qty">Qty</span></div>
+        <div id="list"></div>
+        <div class="lower"><button id="add">＋ Add part</button><button id="reset" hidden>Reset counts</button></div>
+      </section>
+    </div>
+    <footer><span id="status" role="status"></span><button id="sample">Load example kit</button></footer>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <input id="picture" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+  </main>
+  <article id="paper"></article>
+</body>
+</html>
